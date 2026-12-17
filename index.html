@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VANGUARD | Mode homme</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fafafa;--card:#fff;--ink:#111;--mute:#666;--line:#e5e5e5;--acc:#8c6d46;--tile:#ecebe8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#121212;--card:#1b1b1b;--ink:#f2f2f2;--mute:#a5a5a5;--line:#333;--acc:#c2a073;--tile:#262624}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#121212;--card:#1b1b1b;--ink:#f2f2f2;--mute:#a5a5a5;--line:#333;--acc:#c2a073;--tile:#262624}
+*{box-sizing:border-box;margin:0}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 'Plus Jakarta Sans',system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:10}
+a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{width:100%;padding:10px;border:1px solid var(--line);background:var(--card)}
+button{cursor:pointer;background:none;border:0}
+.btn{display:inline-block;background:var(--ink);color:var(--bg);padding:11px 22px;font-weight:600;text-align:center}
+.alt{background:none;color:var(--ink);border:1px solid var(--ink)}.btn:disabled{opacity:.4}
+.bar{background:var(--ink);color:var(--bg);display:flex;justify-content:center;gap:12px;padding:6px;font-size:13px}.bar button{color:inherit}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--card);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:10px 4vw;gap:8px}
+.logo{font-weight:800;font-size:22px}nav{display:flex;gap:20px}.tools{display:flex;gap:10px}#menu{display:none}
+main,footer{max-width:1180px;margin:auto;padding:24px 4vw}
+h1{font-size:clamp(32px,6vw,64px);font-weight:800;line-height:1.15}h2{font-size:25px;font-weight:800;margin:32px 0 14px}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;align-items:center}.hero p{color:var(--mute);margin:12px 0 20px;font-size:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(220px,46%),1fr));gap:16px}
+.tile{background:var(--tile);aspect-ratio:3/4;display:grid;place-items:center;position:relative;overflow:hidden}
+.tile svg{width:68%;stroke:#8888;stroke-width:1;transition:transform .35s}.tile:hover svg{transform:scale(1.1)}
+.cat{font-weight:800;font-size:19px}.cat span{position:absolute;bottom:10px;inset-inline-start:12px}
+.badge{position:absolute;top:8px;inset-inline-start:8px;background:var(--card);padding:0 8px;font-size:12px}
+.heart{position:absolute;top:6px;inset-inline-end:8px;font-size:22px}
+.dot{display:inline-block;width:20px;height:20px;border-radius:50%;border:1px solid #888;vertical-align:middle;padding:0}
+.on{outline:2px solid var(--acc);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}.chip{border:1px solid var(--line);padding:4px 12px}
+.qrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}
+.sz{border:1px solid var(--line);padding:2px 8px;font-size:12px;background:var(--card)}
+.sz.on{border-color:var(--acc);background:var(--ink);color:var(--bg);outline:none}
+.split{display:grid;grid-template-columns:240px 1fr;gap:24px}.two{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.box{background:var(--card);border:1px solid var(--line);padding:18px}.mute{color:var(--mute)}
+details{border-bottom:1px solid var(--line);padding:10px 0}summary{cursor:pointer;font-weight:600}
+#veil{position:fixed;inset:0;background:#0007;z-index:20;display:none}
+#drawer{position:absolute;inset-block:0;inset-inline-end:0;width:min(400px,92%);background:var(--card);overflow:auto;padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(16px + env(safe-area-inset-bottom,0px));animation:in .25s}
+@keyframes in{from{translate:30px;opacity:0}}
+.line{display:grid;grid-template-columns:60px 1fr auto;gap:10px;margin:10px 0;align-items:center}.line .tile{aspect-ratio:3/4}
+table{width:100%;border-collapse:collapse;text-align:center}td,th{border:1px solid var(--line);padding:6px}
+footer{border-top:1px solid var(--line);margin-top:40px}label{display:block;margin-bottom:10px}
+.tile img{width:100%;height:100%;object-fit:cover}.adm header,.adm footer,.adm .bar{display:none}[dir=rtl] input[type=checkbox]{width:auto}
+@media(max-width:760px){nav{display:none}#menu{display:block}.hero,.split,.two{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="bar" id="bar"><span id="bt"></span> <button onclick="bar.remove()" aria-label="Fermer">✕</button></div>
+<header>
+<button id="menu" onclick="open_('menu')" aria-label="Menu">☰</button>
+<a class="logo" href="#home">VANGUARD</a>
+<nav></nav>
+<div class="tools"><button onclick="open_('search')" aria-label="Rechercher">🔍</button><button onclick="open_('wish')" aria-label="Favoris">♡<b id="wc"></b></button><button onclick="open_('cart')" aria-label="Panier">🛍<b id="cc"></b></button></div>
+</header>
+<main id="app"></main>
+<footer><div class="grid">
+<div><b class="logo">VANGUARD</b><p class="mute">Samedi – jeudi, 10h – 20h<br><span id="fa"></span></p></div>
+<div><b>Liens</b><br><a href="#shop">Boutique</a><br><a href="#about">À propos</a><br><a href="#contact">Contact</a></div>
+<div><b>Service client</b><br><button onclick="open_('size')">Guide des tailles</button><br><button onclick="open_('ret')">Livraison et échanges</button></div>
+<form onsubmit="event.preventDefault();this.innerHTML='Merci ! (démo : l’e-mail n’est pas enregistré)'"><b>Newsletter</b><input type="email" required placeholder="Votre e-mail"><button class="btn">S’abonner</button></form>
+</div></footer>
+<div id="veil" onclick="if(event.target===this)close_()"><div id="drawer"></div></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+<script>
+const IMGBB_KEY = "8baa8c4228566a99e4dd6a84c89955cc";
+const firebaseConfig = {
+  apiKey: "AIzaSyC0Pn6MYBWkOfjG5uA_cmHKot2nSUjsNH0",
+  authDomain: "mbprim-a3d20.firebaseapp.com",
+  projectId: "mbprim-a3d20",
+  storageBucket: "mbprim-a3d20.firebasestorage.app",
+  messagingSenderId: "471218251776",
+  appId: "1:471218251776:web:cc1b41583069688bfcd0e5",
+  measurementId: "G-NCK36B4XWS"
+};
+firebase.initializeApp(firebaseConfig);
+const db = firebase.firestore();
+const auth = firebase.auth();
+
+const $=s=>document.querySelector(s);
+const C={shirts:'Chemises',pants:'Pantalons',jackets:'Vestes et manteaux',suits:'Costumes',tees:'T-shirts'};
+const K={black:['#1d1d1f','Noir'],white:['#f4f4f2','Blanc'],navy:['#1e293b','Marine'],camel:['#a9825a','Camel'],olive:['#5b6148','Olive'],grey:['#8b8d90','Gris']};
+const P0=[['Chemise Oxford','shirts',5200,'white navy'],['Chemise en lin','shirts',5900,'camel white olive'],['Pantalon chino','pants',6400,'camel navy black'],['Pantalon en laine à pinces','pants',8200,'grey black'],['Veste en cuir','jackets',21500,'black camel'],['Veste utilitaire','jackets',12800,'olive navy'],['Manteau en laine','jackets',18900,'camel grey'],['Costume marine coupe slim','suits',32000,'navy'],['Costume gris classique','suits',29500,'grey black'],['T-shirt en coton épais','tees',2900,'white black olive'],['Polo','tees',3800,'navy white'],['T-shirt oversize','tees',3200,'grey camel']]
+.map((a,i)=>({id:String(i+1),n:a[0],c:a[1],p:a[2],k:a[3].split(' '),s:a[1]==='pants'?['30','32','34','36','38']:['S','M','L','XL','XXL'],out:i===6,neu:i>8}));
+const CFG={name:'VANGUARD',bar:'Livraison offerte dès 15 000 DA | Paiement à la livraison',free:15000,phone:'+213 550 00 00 00',wa:'https://wa.me/213550000000',email:'contact@vanguard.example',addr:'Alger'};
+let D={cfg:{...CFG},products:[],orders:[]},ready=false,sess=null;
+const P=[]; let MAX=35000;
+const byId=id=>P.find(x=>String(x.id)===String(id));
+const load=()=>{P.length=0;D.products.forEach(p=>P.push(p));MAX=Math.max(35000,...D.products.map(p=>p.p))};
+
+const price=p=>money(p.p)+(p.old>p.p?` <s class="mute">${money(p.old)}</s>`:'');
+const SH={tees:'M30 15 45 10q5 8 10 0l15 5 18 20-12 12-8-7v70H32V40l-8 7-12-12z',shirts:'M32 14l13-6 5 8 5-8 13 6 16 14 6 62-12 2-8-50v70H30V42l-8 50-12-2 6-62z',jackets:'M30 14l15-7 5 30 5-30 15 7 16 16 5 72-14 2-6-52v62H29V52l-6 52-14-2 5-72z',suits:'M30 12l15-6 5 34 5-34 15 6 14 14 4 62-12 2-5-44-3 40 3 40H55l-5-32-5 32H29l3-40-3-40-5 44-12-2 4-62z',pants:'M30 8h40l8 114H57L50 45l-7 77H22z'};
+const art=(p,k)=>!p?'':p.img?.length?`<img src="${k&&p.img[1]||p.img[0]}" alt="">`:`<svg viewBox="0 0 100 130" fill="${K[k||p.k[0]]?.[0]||'#1d1d1f'}" aria-hidden="true"><path d="${SH[p.c]||SH.shirts}"/></svg>`;
+const money=n=>(+n||0).toLocaleString('fr-FR')+' DA';
+let S={cart:[],wish:[]};try{S=Object.assign(S,JSON.parse(localStorage.getItem('vg')))}catch(e){}
+let F={c:'',s:'',k:'',max:MAX,sort:'new'},sel={},panel='',QS={};
+const save=()=>{try{localStorage.setItem('vg',JSON.stringify(S))}catch(e){}badges()};
+const badges=()=>{$('#cc').textContent=S.cart.reduce((t,x)=>t+x.q,0)||'';$('#wc').textContent=S.wish.length||''};
+const total=()=>S.cart.reduce((t,x)=>t+(byId(x.id)?.p||0)*x.q,0);
+const ship=()=>total()>=D.cfg.free?0:700;
+function getQS(p){if(!QS[p.id])QS[p.id]={k:p.k[0],s:p.s[0]};return QS[p.id]}
+function pickK(id,k){const p=byId(id);if(!p)return;getQS(p).k=k;route(true);if(panel==='wish')open_('wish')}
+function pickS(id,s){const p=byId(id);if(!p)return;getQS(p).s=s;route(true);if(panel==='wish')open_('wish')}
+function add(id,s,k,q=1){const p=byId(id);if(!p||p.out)return;const qs=getQS(p);s=s||qs.s||p.s[0];k=k||qs.k||p.k[0];const x=S.cart.find(x=>String(x.id)==String(id)&&x.s==s&&x.k==k);x?x.q+=q:S.cart.push({id:String(id),s,k,q});save();open_('cart')}
+function wish(id){id=String(id);const i=S.wish.indexOf(id);i<0?S.wish.push(id):S.wish.splice(i,1);save();route(true);if(panel)open_(panel)}
+function qty(i,d){S.cart[i].q+=d;if(S.cart[i].q<1||!d)S.cart.splice(i,1);save();open_('cart');if(location.hash==='#checkout')route(true)}
+const card=p=>{const qs=getQS(p);return`<article><a href="#product-${encodeURIComponent(p.id)}" class="tile" style="display:grid" aria-label="${esc(p.n)}">${art(p,qs.k)}${p.out||p.neu?`<span class="badge">${p.out?'Épuisé':'Nouveau'}</span>`:''}</a><div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px"><a href="#product-${encodeURIComponent(p.id)}"><b>${esc(p.n)}</b></a><button onclick="wish('${p.id}')" aria-label="Favoris" style="font-size:18px">${S.wish.includes(String(p.id))?'♥':'♡'}</button></div><div>${price(p)}</div><div class="qrow" aria-label="Couleurs">${p.k.map(k=>`<i class="dot" style="background:${K[k]?.[0]||'#1d1d1f'}" title="${esc(K[k]?.[1]||k)}"></i>`).join('')}</div><button class="btn alt" style="width:100%;margin-top:4px" ${p.out?'disabled':''} onclick="add('${p.id}')">Ajout rapide</button></article>`};
+const opts=(o,v)=>o.map(([a,b])=>`<option value="${a}" ${a==v?'selected':''}>${b}</option>`).join('');
+function setF(k,v){F[k]=v;route(true)}
+const V={
+home:()=>`<section class="hero"><div><h1>L’élégance discrète, pour l’homme sûr de lui</h1><p>Des pièces bien coupées, en matières naturelles, pour tous les jours et toutes les occasions.</p><a class="btn" href="#shop">Découvrir la nouvelle collection</a></div><div class="tile">${art(P[0]||P0[7])}</div></section>
+<h2 id="col">Collections</h2><div class="grid">${[['suits',7],['jackets',4],['shirts',0],['tees',9]].map(([c,i])=>`<a class="tile cat" href="#shop" onclick="F.c='${c}'">${art(P.find(x=>x.c===c)||P0[i])}<span>${C[c]}</span></a>`).join('')}</div>
+<h2>Meilleures ventes</h2><div class="grid">${P.slice(0,4).map(card).join('')||'<p class="mute">Aucun produit pour le moment. Ajoutez-les depuis <b>#admin</b>.</p>'}</div>
+<div class="two box" style="margin-top:32px"><div><h2 style="margin-top:0">Une confection qui dure</h2><p>Coton épais, laine et lin, coutures renforcées et coupes étudiées.</p></div><div style="align-self:center"><a class="btn alt" href="#about">Découvrir notre histoire</a></div></div>
+<div class="grid" style="margin-top:20px;text-align:center">${['🚚 Livraison rapide','↺ Échange sous 14 jours','🔒 Paiement à la livraison','✦ Matières de qualité'].map(t=>`<div class="box">${t}</div>`).join('')}</div>`,
+shop:()=>{let l=P.filter(p=>(!F.c||p.c===F.c)&&(!F.s||p.s.includes(F.s))&&(!F.k||p.k.includes(F.k))&&p.p<=F.max);l.sort((a,b)=>F.sort==='up'?a.p-b.p:F.sort==='down'?b.p-a.p:0);
+return`<p class="mute"><a href="#home">Accueil</a> / Boutique</p><h2>${C[F.c]||'Tous les articles'} (${l.length})</h2><div class="split"><aside><details ${innerWidth>760?'open':''}><summary>Filtres</summary>
+<label>Catégorie<select onchange="setF('c',this.value)">${opts([['','Toutes'],...Object.entries(C)],F.c)}</select></label>
+<label>Taille<select onchange="setF('s',this.value)">${opts(['','S','M','L','XL','XXL','30','32','34','36','38'].map(x=>[x,x||'Toutes']),F.s)}</select></label>
+<div class="row">${Object.entries(K).map(([k,v])=>`<button class="dot ${F.k===k?'on':''}" style="background:${v[0]}" aria-label="${v[1]}" onclick="setF('k',F.k==='${k}'?'':'${k}')"></button>`).join('')}</div>
+<label>Prix max : ${money(+F.max)}<input type="range" min="2900" max="${MAX}" step="100" value="${F.max}" onchange="setF('max',+this.value)"></label>
+<button class="chip" onclick="F.c=F.s=F.k='';F.max=MAX;route(true)">Réinitialiser</button></details></aside>
+<div><select aria-label="Trier" onchange="setF('sort',this.value)">${opts([['new','Nouveautés'],['up','Prix croissant'],['down','Prix décroissant']],F.sort)}</select><div class="grid" style="margin-top:14px">${l.map(card).join('')||'<p>Aucun résultat. Réinitialisez les filtres.</p>'}</div></div></div>`},
+product:id=>{const p=byId(id);if(!p)return V.shop();if(String(sel.id)!==String(p.id))sel={id:p.id,s:p.s[1]||p.s[0],k:p.k[0],q:1,i:0};
+return`<div class="two"><div><div class="tile">${p.img?.[sel.i]?`<img src="${p.img[sel.i]}" alt="">`:art(p,sel.k)}</div><div class="row">${(p.img||[]).map((u,i)=>`<button type="button" class="tile ${sel.i===i?'on':''}" style="width:70px;height:90px" onclick="sel.i=${i};route(true)"><img src="${u}" alt=""></button>`).join('')}</div></div>
+<div><h2 style="margin-top:0">${esc(p.n)}</h2><b>${price(p)}</b><p class="mute">Réf. VG-${esc(String(p.id).slice(0,5)).toUpperCase()} | ★★★★★ 4,8</p><p>Couleur : ${K[sel.k]?.[1]||sel.k}</p>
+<div class="row">${p.s.map(s=>`<button class="chip ${sel.s===s?'on':''}" onclick="sel.s='${s}';route(true)">${s}</button>`).join('')}<button onclick="open_('size')"><u>Guide des tailles</u></button></div>
+<div class="row"><button class="chip" onclick="sel.q=Math.max(1,sel.q-1);route(true)">−</button>${sel.q}<button class="chip" onclick="sel.q++;route(true)">+</button><button class="btn" ${p.out?'disabled':''} onclick="add('${p.id}',sel.s,sel.k,sel.q)">${p.out?'Épuisé':'Ajouter au panier'}</button><button class="btn alt" aria-label="Favoris" onclick="wish('${p.id}')">${S.wish.includes(String(p.id))?'♥':'♡'}</button></div>
+<details open><summary>Matière et entretien</summary>${esc(p.d)||'Matière naturelle sélectionnée. Lavage à froid et repassage moyen ; nettoyage à sec pour les costumes et manteaux.'}</details><details><summary>Livraison et retours</summary>Livraison en 2 à 5 jours, échange sous 14 jours.</details></div></div>
+<h2>Vous aimerez aussi</h2><div class="grid">${P.filter(x=>x.id!==p.id).sort((a,b)=>(b.c===p.c)-(a.c===p.c)).slice(0,4).map(card).join('')}</div>`},
+checkout:()=>!S.cart.length?'<h2>Votre panier est vide</h2><a class="btn" href="#shop">Voir la boutique</a>':`<h2>Commande</h2><div class="two"><form onsubmit="order(event)">
+<label>Nom complet<input required minlength="3"></label><label>Téléphone<input required type="tel" pattern="0[567][0-9]{8}" placeholder="0550000000" title="10 chiffres commençant par 05, 06 ou 07"></label>
+<label>Wilaya<select required><option value="">Choisir</option>${'Alger,Oran,Constantine,Annaba,Blida,Sétif,Batna,Tlemcen,Béjaïa,Tizi Ouzou,Ouargla,Biskra,Autre wilaya'.split(',').map(w=>`<option>${w}</option>`).join('')}</select></label>
+<label>Adresse complète<textarea required></textarea></label><label>Notes de livraison<textarea></textarea></label>
+<label><input type="radio" name="pay" checked style="width:auto"> Paiement à la livraison</label><label><input type="radio" name="pay" style="width:auto"> Carte bancaire (démo)</label><button class="btn">Confirmer la commande</button></form>
+<div class="box">${S.cart.map(x=>`<div class="row">${esc(byId(x.id)?.n||'')} (${x.s}, ${K[x.k]?.[1]||x.k}) × ${x.q}</div>`).join('')}<hr><p>Sous-total : ${money(total())}<br>Livraison : ${ship()?money(ship()):'offerte'}<br><b>Total : ${money(total()+ship())}</b></p></div></div>`,
+about:()=>`<h1>À propos</h1><p>${esc(D.cfg.name)} est une marque pour hommes qui préfère la qualité à la quantité.</p><div class="grid" style="margin-top:20px">${[['La matière','Coton, laine et lin choisis avec soin.'],['La confection','Coupe, couture puis contrôle de chaque pièce.'],['La boutique','Un espace calme à Alger pour essayer et être conseillé.']].map(a=>`<div class="box"><b>${a[0]}</b><p>${a[1]}</p></div>`).join('')}</div>`,
+contact:()=>`<h2>Contactez-nous</h2><div class="two"><form onsubmit="event.preventDefault();this.innerHTML='<p>Message valide. Merci !</p>'"><label>Nom<input required></label><label>E-mail<input type="email" required></label><label>Message<textarea required minlength="10"></textarea></label><button class="btn">Envoyer</button></form>
+<div class="box"><b>Notre boutique</b><p>${esc(D.cfg.addr)}<br>Samedi – jeudi, 10h – 20h<br>${esc(D.cfg.phone)}<br>${esc(D.cfg.email)}</p><a class="btn" target="_blank" rel="noopener" href="${esc(D.cfg.wa)}">Écrire sur WhatsApp</a></div></div>`};
+
+async function order(e){
+  e.preventDefault();
+  const bt=e.target.querySelector('button.btn'); bt.disabled=true;
+  const v=[...e.target.querySelectorAll('input,select,textarea')].map(x=>clean(x.value));
+  const payload={customer_name:v[0],phone:v[1],wilaya:v[2],address:v[3],notes:v[4],items:S.cart.map(x=>`${byId(x.id)?.n||''} (${x.s}, ${K[x.k]?.[1]||x.k}) × ${x.q}`),total_price:total()+ship(),status:'pending',created_at:Date.now()};
+  try{
+    const docRef = await db.collection('orders').add(payload);
+    S.cart=[]; save();
+    $('#app').innerHTML=`<h2>Votre commande a bien été reçue</h2><p>Numéro de commande : <b>VG-${docRef.id.slice(0,6).toUpperCase()}</b></p><a class="btn" href="#shop">Continuer mes achats</a>`;
+    scrollTo(0,0);
+  }catch(err){
+    bt.disabled=false;
+    bt.insertAdjacentHTML('afterend','<p>Erreur : '+esc(err.message)+'</p>');
+  }
+}
+
+function open_(t){panel=t;let h='';
+if(t==='cart'){const left=D.cfg.free-total();h=`<h2>Panier</h2><p>${left>0?'Plus que '+money(left)+' pour la livraison offerte':'Livraison offerte'}</p><progress max="${D.cfg.free}" value="${total()}" style="width:100%"></progress>${S.cart.map((x,i)=>`<div class="line"><div class="tile">${art(byId(x.id),x.k)}</div><div><b>${esc(byId(x.id)?.n||'')}</b><br>${x.s} | ${K[x.k]?.[1]||x.k}<br><button class="chip" onclick="qty(${i},-1)">−</button> ${x.q} <button class="chip" onclick="qty(${i},1)">+</button></div><button onclick="qty(${i},0)">Retirer</button></div>`).join('')||'<p>Le panier est vide.</p>'}<p><b>Sous-total : ${money(total())}</b></p>${S.cart.length?'<a class="btn" href="#checkout" onclick="close_()">Passer la commande</a>':''}`}
+if(t==='wish')h='<h2>Favoris</h2><div class="grid">'+(S.wish.map(i=>byId(i)).filter(Boolean).map(card).join('')||'<p>Aucun favori pour le moment.</p>')+'</div>';
+if(t==='menu')h=nav();
+if(t==='search')h='<h2>Recherche</h2><input id="q" placeholder="Nom de l’article" oninput="find(this.value)"><div id="res"></div>';
+if(t==='size')h='<h2>Guide des tailles (cm)</h2><table><tr><th>Taille<th>Poitrine<th>Taille (ceinture)<tr><td>S<td>88–94<td>74–80<tr><td>M<td>95–101<td>81–87<tr><td>L<td>102–108<td>88–94<tr><td>XL<td>109–115<td>95–101<tr><td>XXL<td>116–122<td>102–108</table><p>Pantalons 30 à 38 : tour de taille en pouces.</p>';
+if(t==='ret')h='<h2>Livraison et échanges</h2><p>Échange sous 14 jours pour les articles non portés avec étiquette. Livraison 700 DA, offerte dès '+money(D.cfg.free)+'.</p>';
+$('#drawer').innerHTML='<button onclick="close_()">✕ Fermer</button>'+h;$('#veil').style.display='block';if(t==='search'){find('');$('#q').focus()}}
+const find=v=>$('#res').innerHTML=P.filter(p=>(p.n+C[p.c]).toLowerCase().includes(v.trim().toLowerCase())).map(p=>`<a class="row" href="#product-${p.id}" onclick="close_()">${esc(p.n)} — ${money(p.p)}</a>`).join('')||'<p>Aucun résultat.</p>';
+const close_=()=>{panel='';$('#veil').style.display='none'};
+const nav=()=>[['home','Accueil'],['shop','Boutique'],['collections','Collections'],['about','À propos'],['contact','Contact']].map(([h,t])=>`<a class="row" href="#${h}" onclick="close_()">${t}</a>`).join('');
+const clean=v=>String(v).replace(/[<>"`]/g,'').trim();
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function apply(){const c=D.cfg;document.title=c.name;document.querySelectorAll('.logo').forEach(e=>e.textContent=c.name);if($('#bt'))$('#bt').textContent=c.bar;$('#fa').textContent=c.addr}
+
+let tab='set',ed='',imgs=[],msg='';
+const AC={shirts:'قمصان',pants:'بناطيل',jackets:'جاكيتات',suits:'بدلات',tees:'تيشيرتات'},ST=['pending','confirmed','delivered'],STL=['قيد الانتظار','تم التأكيد','تم التوصيل'],LB={name:'اسم المتجر',bar:'نص شريط الإعلانات',free:'حد الشحن المجاني (دج)',phone:'الهاتف',wa:'رابط واتساب',email:'البريد',addr:'العنوان'};
+
+const fromDoc=doc=>{
+  const r=doc.data();
+  (r.colors||[]).forEach(c=>{if(c?.k) K[c.k]=[c.h,c.n]});
+  return{id:doc.id,n:r.title||'',c:r.category||'shirts',p:+r.price||0,old:+r.old_price||0,d:r.description||'',s:r.sizes||[],k:(r.colors||[]).map(c=>c.k),out:!r.in_stock,img:r.images||[],neu:Date.now()-(r.created_at||0)<2592e6};
+};
+const toDoc=p=>({title:p.n,category:p.c,price:p.p,old_price:p.old||0,description:p.d,sizes:p.s,colors:p.k.map(k=>({k,h:K[k]?.[0]||'#1d1d1f',n:K[k]?.[1]||k})),images:p.img,in_stock:!p.out,created_at:p.created_at||Date.now()});
+
+async function boot(){
+  $('#app').innerHTML='<p class="mute" style="padding:80px 0;text-align:center">Chargement…</p>';
+  try{
+    const [sDoc, pSnap] = await Promise.all([
+      db.collection('settings').doc('store').get(),
+      db.collection('products').get()
+    ]);
+    if(sDoc.exists){
+      const d=sDoc.data();
+      D.cfg={name:d.name||CFG.name,bar:d.announcement||CFG.bar,free:+(d.free_shipping??CFG.free),phone:d.phone||CFG.phone,wa:d.whatsapp||CFG.wa,email:d.email||CFG.email,addr:d.address||CFG.addr};
+    }
+    D.products = pSnap.docs.map(fromDoc);
+    load();
+    S.cart=S.cart.filter(x=>byId(x.id)); S.wish=S.wish.filter(i=>byId(i));
+    F.max=MAX; ready=true; apply(); badges(); route();
+  }catch(err){
+    $('#app').innerHTML=`<h2>Connexion impossible</h2><p class="mute">${esc(err.message)}</p><button class="btn" onclick="boot()">Réessayer</button>`;
+  }
+}
+
+auth.onAuthStateChanged(u=>{sess=u;if(ready&&location.hash==='#admin')route(true)});
+const authed=()=>!!sess;
+async function login(e){
+  e.preventDefault();
+  try{ await auth.signInWithEmailAndPassword($('#em').value,$('#pw').value); }
+  catch(err){ $('#er').textContent='البريد أو كلمة المرور غير صحيحة'; }
+}
+async function refresh(t){
+  try{
+    const snap = await db.collection('products').get();
+    D.products = snap.docs.map(fromDoc); load(); F.max=MAX; msg=t;
+  }catch(err){ msg='خطأ: '+err.message; }
+  route(true);
+}
+async function setCfg(c){
+  try{
+    await db.collection('settings').doc('store').set({name:c.name,announcement:c.bar,free_shipping:c.free,phone:c.phone,whatsapp:c.wa,email:c.email,address:c.addr});
+    D.cfg=c; apply(); msg='تم الحفظ';
+  }catch(err){ msg='خطأ: '+err.message; }
+  route(true);
+}
+function saveCfg(e){e.preventDefault();const c={};for(const k in LB)c[k]=clean($('#c_'+k).value);c.free=+c.free||0;if(!/^https:\/\//.test(c.wa))c.wa=CFG.wa;setCfg(c)}
+function sure(b,f){if(b.dataset.s)return f();b.dataset.s=1;b.textContent='اضغط للتأكيد'}
+function edit(id){ed=id;const p=byId(id);imgs=[...(p?.img||[])];msg='';route(true);$('#pf')?.scrollIntoView()}
+async function del(id){
+  try{ await db.collection('products').doc(String(id)).delete(); if(ed===id){ed='';imgs=[]} refresh('تم حذف المنتج'); }
+  catch(err){ msg='خطأ: '+err.message; route(true); }
+}
+const thumbs=()=>$('#th').innerHTML=imgs.map((u,i)=>`<button type="button" class="tile" style="width:60px" title="حذف" onclick="imgs.splice(${i},1);thumbs()"><img src="${u}" alt=""></button>`).join('');
+function addUrl(){const u=clean($('#url').value);if(u){imgs.push(u);$('#url').value='';thumbs()}}
+async function upload(files){
+  const el=$('#up');
+  for(const f of files){
+    el.textContent='جارٍ رفع الصورة…';
+    try{
+      const fd = new FormData();
+      fd.append('image', f);
+      const res = await fetch(`https://api.imgbb.com/1/upload?key=${IMGBB_KEY}`, { method: 'POST', body: fd });
+      const data = await res.json();
+      if(!res.ok || !data?.data?.url) throw new Error(data?.error?.message || 'فشل رفع الصورة');
+      imgs.push(data.data.url);
+    }catch(err){ el.textContent='خطأ: '+err.message; return; }
+  }
+  el.textContent='تم رفع الصورة بنجاح ✓'; thumbs();
+}
+async function saveP(e){
+  e.preventDefault();
+  const g=i=>clean($(i).value),all=n=>[...document.querySelectorAll(`[name=${n}]:checked`)].map(x=>x.value);
+  const k=all('col'),nm=g('#cn');
+  if(nm){const key='x'+Date.now();K[key]=[$('#ch').value,nm];k.push(key)}
+  const o={n:g('#pn'),c:$('#pc').value,p:+g('#pp'),old:+g('#po'),d:g('#pd'),s:all('sz'),k:k.length?k:['black'],out:$('#st').value==='1',img:imgs};
+  if(!o.s.length)o.s=['M'];
+  const docData=toDoc(o);
+  try{
+    if(ed) await db.collection('products').doc(String(ed)).set(docData,{merge:true});
+    else await db.collection('products').add(docData);
+    ed=''; imgs=[]; refresh('تم حفظ المنتج');
+  }catch(err){ msg='خطأ: '+err.message; route(true); }
+}
+async function seed(){
+  try{
+    const batch = db.batch();
+    P0.forEach(p=>{ const ref=db.collection('products').doc(); batch.set(ref,toDoc({...p,d:'',old:0,img:[]})); });
+    await batch.commit();
+    refresh('تم الاستيراد بنجاح');
+  }catch(err){ msg='خطأ: '+err.message; route(true); }
+}
+async function loadOrders(){
+  tab='ord';
+  try{
+    const snap = await db.collection('orders').orderBy('created_at','desc').get();
+    D.orders = snap.docs.map(d=>({id:d.id,...d.data()}));
+    msg='';
+  }catch(err){ msg='خطأ: '+err.message; }
+  route(true);
+}
+async function setSt(id,v){
+  try{ await db.collection('orders').doc(id).update({status:v}); msg=''; }
+  catch(err){ msg='خطأ: '+err.message; route(true); }
+}
+async function delO(id){
+  try{ await db.collection('orders').doc(id).delete(); D.orders=D.orders.filter(o=>o.id!==id); route(true); }
+  catch(err){ msg='خطأ: '+err.message; route(true); }
+}
+const boxes=(n,list,on)=>`<div class="row">${list.map(([v,t])=>`<label><input type="checkbox" name="${n}" value="${v}" ${on.includes(v)?'checked':''}> ${t}</label>`).join('')}</div>`;
+function find2(v){document.querySelectorAll('.pr').forEach(r=>r.hidden=!r.textContent.toLowerCase().includes(v.toLowerCase()))}
+function admin(){
+  if(!authed())return`<form dir="rtl" class="box" style="max-width:360px;margin:40px auto" onsubmit="login(event)"><h2>دخول الإدارة</h2><label>البريد الإلكتروني<input id="em" type="email" required></label><label>كلمة المرور<input id="pw" type="password" required></label><p id="er" style="color:crimson"></p><button class="btn">دخول</button></form>`;
+  let h='';
+  if(tab==='set')h=`<form onsubmit="saveCfg(event)">${Object.entries(LB).map(([k,t])=>`<label>${t}<input id="c_${k}" value="${esc(D.cfg[k])}" required></label>`).join('')}<button class="btn">حفظ</button> <button type="button" class="btn alt" onclick="sure(this,()=>setCfg({...CFG}))">استعادة الإعدادات الافتراضية</button></form>`;
+  if(tab==='prod'){const p=byId(ed)||{n:'',c:'shirts',p:'',s:[],k:[]};h=`<form id="pf" class="box" onsubmit="saveP(event)"><h2 style="margin-top:0">${ed?'تعديل المنتج':'إضافة منتج'}</h2><label>اسم المنتج<input id="pn" required value="${esc(p.n)}"></label><label>الفئة<select id="pc">${opts(Object.entries(AC),p.c)}</select></label><label>السعر<input id="pp" type="number" min="1" required value="${p.p}"></label><label>السعر القديم (اختياري)<input id="po" type="number" value="${p.old||''}"></label><label>الوصف والخامة<textarea id="pd">${esc(p.d||'')}</textarea></label>المقاسات${boxes('sz',['S','M','L','XL','XXL','30','32','34','36','38'].map(x=>[x,x]),p.s)}الألوان${boxes('col',Object.entries(K).map(([k,v])=>[k,v[1]]),p.k)}<div class="row"><input id="cn" placeholder="لون جديد: الاسم" style="flex:1"><input id="ch" type="color" style="width:60px;height:44px"></div><label>رفع صور<input type="file" accept="image/*" multiple onchange="upload(this.files)"></label><p id="up"></p><div class="row"><input id="url" type="url" placeholder="رابط صورة" style="flex:1"><button type="button" class="chip" onclick="addUrl()">إضافة</button></div><div class="row" id="th"></div><label>المخزون<select id="st">${opts([['0','متوفر'],['1','نفذت الكمية']],p.out?'1':'0')}</select></label><button class="btn">حفظ المنتج</button> <button type="button" class="chip" onclick="edit('')">جديد / إلغاء</button></form>${D.products.length?'':'<p><button class="btn alt" onclick="seed()">استيراد المنتجات التجريبية</button></p>'}<h2>المنتجات (${D.products.length})</h2><input placeholder="بحث" oninput="find2(this.value)">${D.products.map(p=>`<div class="line pr"><div class="tile">${art(p)}</div><div><b>${esc(p.n)}</b><br>${money(p.p)} | ${AC[p.c]||p.c} | ${p.out?'نفذت':'متوفر'}</div><div><button class="chip" onclick="edit('${p.id}')">تعديل</button> <button class="chip" onclick="sure(this,()=>del('${p.id}'))">حذف</button></div></div>`).join('')}`}
+  if(tab==='ord')h=D.orders.map(o=>`<div class="box" style="margin-bottom:10px"><b>VG-${esc(o.id).slice(0,6).toUpperCase()} — ${esc(o.customer_name)}</b><br>${esc(o.phone)}<br>${esc(o.wilaya)} — ${esc(o.address)}<br>${esc(o.notes)}<br>${(o.items||[]).map(esc).join('<br>')}<br><b>${money(+o.total_price)}</b> <select onchange="setSt('${esc(o.id)}',this.value)">${opts(ST.map((t,j)=>[t,STL[j]]),o.status)}</select> <button class="chip" onclick="sure(this,()=>delO('${esc(o.id)}'))">حذف</button></div>`).join('')||'<p>لا توجد طلبات بعد.</p>';
+  return`<div dir="rtl" lang="ar"><div class="row" style="justify-content:space-between"><b>لوحة التحكم (Firebase)</b><span><a class="chip" href="#home">عرض المتجر</a> <button class="chip" onclick="auth.signOut()">تسجيل الخروج</button></span></div><div class="row">${[['set','الإعدادات'],['prod','المنتجات']].map(([k,t])=>`<button class="chip ${tab===k?'on':''}" onclick="tab='${k}';msg='';route(true)">${t}</button>`).join('')}<button class="chip ${tab==='ord'?'on':''}" onclick="loadOrders()">الطلبات</button></div><p role="status">${msg}</p>${h}</div>`;
+}
+V.admin=admin;
+function route(keep){if(!ready)return;const h=location.hash.slice(1);const idx=h.indexOf('-');const r=idx<0?h:h.slice(0,idx);const id=idx<0?'':decodeURIComponent(h.slice(idx+1));document.body.classList.toggle('adm',r==='admin');$('#app').innerHTML=r==='collections'?V.home():(V[r]||V.home)(id);if(r==='admin'&&$('#th'))thumbs();if(keep!==true)r==='collections'?$('#col')?.scrollIntoView():scrollTo(0,0)}
+addEventListener('hashchange',()=>{close_();route()});addEventListener('keydown',e=>e.key==='Escape'&&close_());
+$('nav').innerHTML=nav();apply();badges();boot();
+</script>
+</body>
+</html>
