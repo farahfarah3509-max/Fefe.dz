@@ -128,6 +128,15 @@ function pickProdK(pId,k){
   if(p.colorImg && p.colorImg[k]!==undefined) sel.i=p.colorImg[k];
   route(true);
 }
+function pickProdI(pId,i){
+  const p=byId(pId);if(!p)return;
+  sel.i=i;
+  if(p.colorImg){
+    const found=Object.entries(p.colorImg).find(([,v])=>v===i);
+    if(found) sel.k=found[0];
+  }
+  route(true);
+}
 function add(id,s,k,q=1){const p=byId(id);if(!p||p.out)return;const qs=getQS(p);s=s||qs.s||p.s[0];k=k||qs.k||p.k[0];const x=S.cart.find(x=>String(x.id)==String(id)&&x.s==s&&x.k==k);x?x.q+=q:S.cart.push({id:String(id),s,k,q});save();open_('cart')}
 function wish(id){id=String(id);const i=S.wish.indexOf(id);i<0?S.wish.push(id):S.wish.splice(i,1);save();route(true);if(panel)open_(panel)}
 function qty(i,d){S.cart[i].q+=d;if(S.cart[i].q<1||!d)S.cart.splice(i,1);save();open_('cart');if(location.hash==='#checkout')route(true)}
@@ -149,7 +158,7 @@ return`<p class="mute"><a href="#home">Accueil</a> / Boutique</p><h2>${C[F.c]||'
 <button class="chip" onclick="F.c=F.s=F.k='';F.max=MAX;route(true)">Réinitialiser</button></details></aside>
 <div><select aria-label="Trier" onchange="setF('sort',this.value)">${opts([['new','Nouveautés'],['up','Prix croissant'],['down','Prix décroissant']],F.sort)}</select><div class="grid" style="margin-top:14px">${l.map(card).join('')||'<p>Aucun résultat. Réinitialisez les filtres.</p>'}</div></div></div>`},
 product:id=>{const p=byId(id);if(!p)return V.shop();if(String(sel.id)!==String(p.id)){const firstK=p.k[0];sel={id:p.id,s:p.s[1]||p.s[0],k:firstK,q:1,i:p.colorImg?.[firstK]??0}}
-return`<div class="two"><div><div class="tile">${p.img?.[sel.i]?`<img src="${p.img[sel.i]}" alt="">`:art(p,sel.k)}</div><div class="row">${(p.img||[]).map((u,i)=>`<button type="button" class="tile ${sel.i===i?'on':''}" style="width:70px;height:90px" onclick="sel.i=${i};route(true)"><img src="${u}" alt=""></button>`).join('')}</div></div>
+return`<div class="two"><div><div class="tile">${p.img?.[sel.i]?`<img src="${p.img[sel.i]}" alt="">`:art(p,sel.k)}</div><div class="row">${(p.img||[]).map((u,i)=>`<button type="button" class="tile ${sel.i===i?'on':''}" style="width:70px;height:90px" onclick="pickProdI('${p.id}',${i})"><img src="${u}" alt=""></button>`).join('')}</div></div>
 <div><h2 style="margin-top:0">${esc(p.n)}</h2><b>${price(p)}</b><p class="mute">Réf. VG-${esc(String(p.id).slice(0,5)).toUpperCase()} | ★★★★★ 4,8</p>
 <p>Couleur : <b>${esc(K[sel.k]?.[1]||sel.k)}</b></p>
 <div class="row">${p.k.map(k=>`<button type="button" class="dot ${sel.k===k?'on':''}" style="background:${K[k]?.[0]||'#1d1d1f'};width:28px;height:28px" title="${esc(K[k]?.[1]||k)}" aria-label="${esc(K[k]?.[1]||k)}" onclick="pickProdK('${p.id}','${k}')"></button>`).join('')}</div>
